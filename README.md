@@ -43,7 +43,7 @@ python3 app.py
 
 ## Results
 
-- 📊 **214 real job postings** parsed
+- 📊 **175 real job postings** parsed
 - 🎯 **15 trending skills** identified
 - 🌍 **Live app** at https://job-market-tracker-vcn9.onrender.com
 
