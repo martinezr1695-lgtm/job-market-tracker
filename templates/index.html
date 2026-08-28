@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+    <section class="stats">
+        <div class="stat-card">
+            <span class="stat-number">{{ stats.total_jobs }}</span>
+            <span class="stat-label">Total Jobs</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">{{ stats.total_companies }}</span>
+            <span class="stat-label">Companies</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">{{ stats.total_skills }}</span>
+            <span class="stat-label">Unique Skills</span>
+        </div>
+    </section>
+    <section class="jobs-section">
+        <h2>Recent Jobs</h2>
+        <div class="jobs-grid">
+            {% for job in jobs %}
+            <a class="job-card" href="{{ job['url'] or '#' }}" target="_blank" rel="noopener">
+                <div class="job-header">
+                    <h3>{{ job['role'] }}</h3>
+                    <span class="company-badge">{{ job['company'] }}</span>
+                </div>
+                <p class="location">📍 {{ job['location'] }}</p>
+                <div class="job-snippet">
+                    {{ job['raw_text'][:150] }}...
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    <section class="trending-section">
+        <h2>Trending Skills</h2>
+        <ul class="skills-list">
+            {% for skill, count in trending_skills %}
+            <li>
+                <span class="skill-name">{{ skill }}</span>
+                <span class="skill-count">{{ count }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endblock %}
