@@ -31,15 +31,15 @@
             {% endfor %}
         </div>
     </section>
-    <section class="trending-section">
-        <h2>Trending Skills</h2>
-        <ul class="skills-list">
-            {% for skill, count in trending_skills %}
-            <li>
-                <span class="skill-name">{{ skill }}</span>
-                <span class="skill-count">{{ count }}</span>
-            </li>
-            {% endfor %}
-        </ul>
-    </section>
+ <section class="trending-section">
+    <h2>TRENDING SKILLS</h2>
+    <div class="skills-list">
+        {% for skill, count in trending_skills %}
+        <a href="/?skill={{ skill }}" class="skill-badge {% if selected_skill == skill %}active{% endif %}">
+            <span class="skill-name">{{ skill }}</span>
+            <span class="skill-count">{{ count }}</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>   
 {% endblock %}

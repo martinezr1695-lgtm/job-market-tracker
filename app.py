@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 import sqlite3
 from collections import Counter
 
@@ -31,23 +31,33 @@ def get_trending_skills(jobs):
     
     skill_counts = Counter(all_skills)
     return skill_counts.most_common(15)
-
 @app.route('/')
 def index():
     conn = get_db_connection()
     cursor = conn.cursor()
     
+    # Get the selected skill from query params
+    selected_skill = request.args.get('skill', None)
+    
     cursor.execute('SELECT * FROM jobs ORDER BY id DESC')
     all_jobs = cursor.fetchall()
+    
+    # Filter jobs if a skill is selected
+    if selected_skill:
+        filtered_jobs = [job for job in all_jobs if selected_skill.lower() in job['raw_text'].lower()]
+    else:
+        filtered_jobs = all_jobs
     
     total_jobs = len(all_jobs)
     cursor.execute('SELECT COUNT(DISTINCT company) FROM jobs')
     total_companies = cursor.fetchone()[0]
     
+    # Get trending skills from ALL jobs
     trending_skills = get_trending_skills(all_jobs)
     total_skills = len(trending_skills)
     
-    recent_jobs = all_jobs[:12]
+    # Show recent filtered jobs
+    recent_jobs = filtered_jobs[:12]
     
     conn.close()
     
@@ -57,7 +67,4 @@ def index():
         'total_skills': total_skills
     }
     
-    return render_template('index.html', jobs=recent_jobs, stats=stats, trending_skills=trending_skills)
-
-if __name__ == '__main__':
-    app.run(debug=True)
+    return render_template('index.html', jobs=recent_jobs, stats=stats, trending_skills=trending_skills, selected_skill=selected_skill)
